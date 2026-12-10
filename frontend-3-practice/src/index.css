@@ -1,8 +1,6 @@
-/* Глобальные стили.
-   Минимум: сброс отступов и шрифт по умолчанию.
-   Остальное — стили своей страницы — добавляем сами
-   (в этом файле или в отдельных .css для компонентов). */
-
+/* =========================================
+   1. ГЛОБАЛЬНЫЙ СБРОС И БАЗА
+   ========================================= */
 * {
   margin: 0;
   padding: 0;
@@ -11,5 +9,519 @@
 
 body {
   min-height: 100vh;
-  font-family: sans-serif;
+  font-family: "Georgia", "Times New Roman", serif;
+  background-color: #fbfaf7;
+  color: #1e1e1e;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* =========================================
+   2. ШАПКА
+   ========================================= */
+.header {
+  border-bottom: 1px solid #e0ded8;
+  padding: 24px 0;
+}
+
+.header__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  font-family: "Arial", sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  color: #2c4a2e;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  font-family: "Arial", sans-serif;
+  font-size: 14px;
+  color: #555;
+}
+
+.nav__link:hover {
+  color: #7c9a5f;
+  transition: color 0.2s;
+}
+
+.btn {
+  font-family: "Arial", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn--accent {
+  background-color: #d8e9b3;
+  color: #2c4a2e;
+}
+
+.btn--accent:hover {
+  background-color: #c7dd95;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   3. ОСНОВНОЙ КОНТЕНТ
+   ========================================= */
+.main {
+  padding: 40px 0 60px;
+}
+
+.main__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Шаги */
+.steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+  font-family: "Arial", sans-serif;
+  font-size: 13px;
+}
+
+.steps__back {
+  color: #555;
+}
+
+.steps__back:hover {
+  color: #7c9a5f;
+}
+
+.steps__list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.steps__item {
+  padding: 4px 8px;
+  color: #999;
+}
+
+.steps__item--done {
+  color: #6b8f4e;
+}
+
+.steps__item--done::before {
+  content: "✓ ";
+}
+
+.steps__item--active {
+  background-color: #e5edcf;
+  color: #2c4a2e;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+/* Заголовки */
+.overline {
+  display: block;
+  font-family: "Arial", sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #777;
+  margin-bottom: 12px;
+}
+
+.page-title {
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  font-family: "Arial", sans-serif;
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 32px;
+}
+
+/* =========================================
+   4. СЕТКА БРОНИРОВАНИЯ
+   ========================================= */
+.booking {
+  display: grid;
+  grid-template-columns: 1fr 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e0ded8;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* =========================================
+   5. КАЛЕНДАРЬ
+   ========================================= */
+.calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.calendar__nav {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d5d3cc;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 18px;
+  line-height: 1;
+  color: #333;
+  transition: all 0.2s;
+}
+
+.calendar__nav:hover {
+  border-color: #7c9a5f;
+  background-color: #f4f9ea;
+  box-shadow: 0 2px 6px rgba(124, 154, 95, 0.2);
+}
+
+.calendar__month {
+  font-size: 20px;
+  font-weight: 600;
+  flex: 1;
+  text-align: center;
+}
+
+.calendar__note {
+  display: block;
+  text-align: right;
+  margin-bottom: 16px;
+  font-family: "Arial", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: #888;
+}
+
+.calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-family: "Arial", sans-serif;
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.calendar__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-family: "Arial", sans-serif;
+  font-size: 14px;
+}
+
+.calendar__day {
+  padding: 8px 0;
+  border-radius: 6px;
+  color: #333;
+}
+
+.calendar__day--empty {
+  visibility: hidden;
+}
+
+.calendar__day--free {
+  cursor: pointer;
+}
+
+.calendar__day--free:hover {
+  background-color: #eaf2d8;
+}
+
+.calendar__day--available {
+  background-color: #eaf2d8;
+  color: #2c4a2e;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.calendar__day--available:hover {
+  background-color: #d5e6b0;
+}
+
+.calendar__day--selected {
+  background-color: #d0e4a8;
+  box-shadow: inset 0 0 0 2px #7c9a5f;
+}
+
+.calendar__day--disabled {
+  color: #c9c7c0;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* =========================================
+   6. ВРЕМЯ ВИЗИТА
+   ========================================= */
+.time__header {
+  margin-bottom: 20px;
+}
+
+.time__title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.time__date {
+  font-family: "Arial", sans-serif;
+  font-size: 14px;
+  color: #555;
+}
+
+.time__label {
+  font-family: "Arial", sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.time__slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.slot {
+  padding: 10px 0;
+  border: 1px solid #d5d3cc;
+  border-radius: 8px;
+  background: #fff;
+  font-family: "Arial", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  transition: all 0.2s;
+}
+
+.slot:hover:not(:disabled) {
+  border-color: #7c9a5f;
+  background-color: #f4f9ea;
+  box-shadow: 0 2px 6px rgba(124, 154, 95, 0.2);
+}
+
+.slot--selected {
+  border-color: #7c9a5f;
+  background-color: #d0e4a8;
+  box-shadow: inset 0 0 0 1px #7c9a5f;
+}
+
+.slot--busy {
+  background-color: #f3f1ec;
+  color: #b5b2aa;
+  border-color: #e8e6e0;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.time__note {
+  font-family: "Arial", sans-serif;
+  font-size: 12px;
+  color: #888;
+}
+
+/* =========================================
+   7. КАРТОЧКА ВИЗИТА
+   ========================================= */
+.visit-card {
+  background-color: #22241f;
+  color: #f2f0ea;
+  border-radius: 12px;
+  padding: 24px;
+  font-family: "Arial", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.visit-card__label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #a3a59c;
+}
+
+.visit-card__value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.visit-card__price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.visit-card__address {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #3a3c34;
+  font-size: 13px;
+  color: #c8c9c0;
+}
+
+/* =========================================
+   8. НИЖНЯЯ ПАНЕЛЬ
+   ========================================= */
+.bottom-bar {
+  margin-top: 32px;
+  padding: 16px 24px;
+  background-color: #fff;
+  border: 1px solid #e0ded8;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: "Arial", sans-serif;
+  font-size: 15px;
+}
+
+.bottom-bar__text {
+  color: #333;
+}
+
+.bottom-bar__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   9. ПОДВАЛ
+   ========================================= */
+.footer {
+  background-color: #22241f;
+  color: #c8c9c0;
+  padding: 40px 0;
+  font-family: "Arial", sans-serif;
+}
+
+.footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr auto;
+  gap: 32px;
+}
+
+.footer__logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: #d8e9b3;
+  margin-bottom: 8px;
+}
+
+.footer__title {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.footer__text {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.footer__copy {
+  font-size: 12px;
+  color: #6e7067;
+  margin-top: 12px;
+}
+
+.footer__link {
+  color: #d8e9b3;
+  font-size: 13px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.footer__link:hover {
+  border-color: #d8e9b3;
+}
+
+.footer__col--right {
+  text-align: right;
+}
+
+/* =========================================
+   10. АДАПТИВ
+   ========================================= */
+@media (max-width: 992px) {
+  .booking {
+    grid-template-columns: 1fr 1fr;
+  }
+  .visit-card {
+    grid-column: 1 / -1;
+  }
+  .footer__container {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer__col--right {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .booking {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .steps__list {
+    gap: 6px;
+  }
+  .footer__container {
+    grid-template-columns: 1fr;
+  }
+  .page-title {
+    font-size: 32px;
+  }
 }
