@@ -1,26 +1,161 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!--
-      ЗАДАНИЕ
-      ========
-      Сверстать страницу выбора даты и времени по своему макету.
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контур — Выбор даты и времени</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-      Пока это только вёрстка. Никакого JavaScript — ни кликов,
-      ни переходов, ни выбора дня. Всё статично.
-
-      Стили пишите в styles.css. Разметку — здесь.
-    -->
-
-    <div class="page">
-      <!-- Начните отсюда. Разметьте шапку, основную область
-           с календарём и слотами, подвал. -->
+  <!-- Шапка -->
+  <header class="header">
+    <div class="header__container">
+      <a href="#" class="logo">КОНТУР.</a>
+      <nav class="nav">
+        <a href="#" class="nav__link">Услуги</a>
+        <a href="#" class="nav__link">Команда</a>
+        <a href="#" class="nav__link">Отзывы</a>
+        <a href="#" class="nav__link">Контакты</a>
+      </nav>
+      <a href="#" class="btn btn--accent">На главную ↗</a>
     </div>
-  </body>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="main">
+    <div class="main__container">
+
+      <!-- Хлебные крошки и шаги -->
+      <div class="steps">
+        <a href="#" class="steps__back">← Назад</a>
+        <div class="steps__list">
+          <span class="steps__item steps__item--done">Мастер</span>
+          <span class="steps__item steps__item--done">Услуга</span>
+          <span class="steps__item steps__item--active">3 Дата и время</span>
+          <span class="steps__item">4 Контакты</span>
+          <span class="steps__item">5 Подтверждение</span>
+        </div>
+      </div>
+
+      <span class="overline">ОНЛАЙН-ЗАПИСЬ / ШАГ 03</span>
+      <h1 class="page-title">Дата и время</h1>
+      <p class="page-subtitle">Выберите день, затем нажмите на свободное время.</p>
+
+      <!-- Сетка: календарь + время + карточка -->
+      <div class="booking">
+
+        <!-- Календарь -->
+        <section class="card calendar">
+          <div class="calendar__header">
+            <h2 class="calendar__month">Июнь 2026</h2>
+            <span class="calendar__note">ЗАПИСЬ НА 18–21 ИЮНЯ</span>
+          </div>
+          <div class="calendar__weekdays">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div class="calendar__days">
+            <!-- пустые ячейки до 1 июня (пн) -->
+            <span class="calendar__day calendar__day--empty"></span>
+            <span class="calendar__day calendar__day--empty"></span>
+            <span class="calendar__day calendar__day--empty"></span>
+            <span class="calendar__day calendar__day--empty"></span>
+            <span class="calendar__day">1</span>
+            <span class="calendar__day">2</span>
+            <span class="calendar__day">3</span>
+            <span class="calendar__day">4</span>
+            <span class="calendar__day">5</span>
+            <span class="calendar__day">6</span>
+            <span class="calendar__day">7</span>
+            <span class="calendar__day">8</span>
+            <span class="calendar__day">9</span>
+            <span class="calendar__day">10</span>
+            <span class="calendar__day">11</span>
+            <span class="calendar__day">12</span>
+            <span class="calendar__day">13</span>
+            <span class="calendar__day">14</span>
+            <span class="calendar__day">15</span>
+            <span class="calendar__day">16</span>
+            <span class="calendar__day">17</span>
+            <span class="calendar__day calendar__day--available">18</span>
+            <span class="calendar__day calendar__day--available calendar__day--selected">19</span>
+            <span class="calendar__day calendar__day--available calendar__day--selected">20</span>
+            <span class="calendar__day calendar__day--available calendar__day--selected">21</span>
+            <span class="calendar__day">22</span>
+            <span class="calendar__day">23</span>
+            <span class="calendar__day">24</span>
+            <span class="calendar__day">25</span>
+            <span class="calendar__day">26</span>
+            <span class="calendar__day">27</span>
+            <span class="calendar__day">28</span>
+            <span class="calendar__day">29</span>
+            <span class="calendar__day">30</span>
+          </div>
+        </section>
+
+        <!-- Время -->
+        <section class="card time">
+          <div class="time__header">
+            <h2 class="time__title">Время визита</h2>
+            <p class="time__date">Чт, 18 июня</p>
+          </div>
+          <p class="time__label">УТРО / ДЕНЬ</p>
+          <div class="time__slots">
+            <button class="slot">10:00</button>
+            <button class="slot">11:30</button>
+            <button class="slot">13:00</button>
+            <button class="slot">15:30</button>
+            <button class="slot">16:30</button>
+            <button class="slot slot--busy" disabled>17:30</button>
+          </div>
+          <p class="time__note">Время московское (UTC+3).</p>
+        </section>
+
+        <!-- Карточка визита -->
+        <aside class="visit-card">
+          <p class="visit-card__label">ВАШ ВИЗИТ</p>
+          <div class="visit-card__group">
+            <p class="visit-card__label">МАСТЕР</p>
+            <p class="visit-card__value">Дмитрий Волков</p>
+          </div>
+          <div class="visit-card__group">
+            <p class="visit-card__label">УСЛУГА</p>
+            <p class="visit-card__value">Стрижка + борода</p>
+          </div>
+          <div class="visit-card__group">
+            <p class="visit-card__label">К ОПЛАТЕ</p>
+            <p class="visit-card__price">2 200 ₽</p>
+          </div>
+          <p class="visit-card__address">ул. Садовая, 15, Москва</p>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__col">
+        <p class="footer__logo">КОНТУР.</p>
+        <p class="footer__text">Барбершоп на Садовой</p>
+        <p class="footer__copy">© 2026. Все права защищены.</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__title">КОНТАКТЫ</p>
+        <p class="footer__text">📍 ул. Садовая, 15, Москва</p>
+        <p class="footer__text">📞 +7 (495) 123-45-67</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__title">РЕЖИМ РАБОТЫ</p>
+        <p class="footer__text">Пн–Пт: 9:00 – 21:00</p>
+        <p class="footer__text">Сб–Вс: 10:00 – 19:00</p>
+      </div>
+      <div class="footer__col footer__col--right">
+        <a href="#" class="footer__link">Записаться ↗</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
 </html>
